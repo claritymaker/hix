@@ -1,3 +1,5 @@
+[flavor]
+dark = "catpuccin-mocha"
 
 [status]
 overall = { bg = "black" }
