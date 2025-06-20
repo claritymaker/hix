@@ -1,7 +1,7 @@
-# Yazelix v6: The power of Yazi plugins and nushell scripting!
+# Hix v6: The power of Yazi plugins and nushell scripting!
 
 ## Overview
-Yazelix integrates Yazi, Zellij and Helix, hence the name, get it?
+Hix (Helix Ide eXperience) integrates Yazi, Zellij and Helix.
 
 - Zellij orchestrates everything, with Yazi as a sidebar and Helix as the editor
 - To hide the sidebar, just make your pane fullscreen! (`Ctrl p + f` or `Alt f`)
@@ -12,25 +12,21 @@ Yazelix integrates Yazi, Zellij and Helix, hence the name, get it?
 - Features include "reveal file in sidebar" and a Yazi plugin that shows when a file was added or changed
 - This project holds my config files for Zellij, Yazi, terminal emulators, Nushell scripts, Lua plugins and a lot of love
 
-## Preview
-![yazelix_v6_demo](assets/reveal_fullscreen_stacked.gif)
-v6 demo
-
 ## Improvements of v6 over v5
-- **Warning**: After upgrading to Yazelix v6, terminate any running Yazi instances and old terminals to prevent conflicts
+- **Warning**: After upgrading to Hix v6, terminate any running Yazi instances and old terminals to prevent conflicts
 - Adds a Yazi plugin to enhance the status bar in the sidebar pane, making it uncluttered, colorful and restores showing file permissions
-- Includes a Ghostty config. The author now uses Ghostty as their daily driver, but Yazelix remains compatible with any terminal emulator!
-- Thanks to this great [plugin](https://github.com/josephschmitt/auto-layout.yazi), Yazelix’s Yazi now dynamically updates the number of columns (parent, current and preview), making it perfect for sidebar use
+- Includes a Ghostty config. The author now uses Ghostty as their daily driver, but Hix remains compatible with any terminal emulator!
+- Thanks to this great [plugin](https://github.com/josephschmitt/auto-layout.yazi), Hix’s Yazi now dynamically updates the number of columns (parent, current and preview), making it perfect for sidebar use
 - Adds a [Git plugin](https://github.com/yazi-rs/plugins/tree/main/git.yazi) that shows file changes in the Yazi sidebar, incredibly helpful!
-- Reveal-in-Yazi command added, pressing `Alt y` in Helix will reveal the file in Yazi, see how to set it up [here](<README#Yazelix Custom Keybindings>). It was implemented using nushell and the `ya emit-to` command
+- Reveal-in-Yazi command added, pressing `Alt y` in Helix will reveal the file in Yazi, see how to set it up [here](<README#Hix Custom Keybindings>). It was implemented using nushell and the `ya emit-to` command
   - LIMITATION (for now): currently it only works for helix instances you opened from yazi (easy adaptation: only open helix from yazi)
   - Requirement: For now, to use this command, you have to [build helix from source](https://docs.helix-editor.com/building-from-source.html), while we wait for the next helix release (with command expansions)
 - When opening a file from Yazi, it now always finds a running Helix instance if:
   - It exists
   - It’s in the top pane of the stacked group (Zellij naturally pushes the Helix pane there when opening new panes, but sometimes it moves around when you delete a pane or create a new one)
-- Recommendation: Make Yazelix’s Yazi config your default (it’s plugin-enhanced and adjusts layout based on width). For Nushell users, add this to your `env.nu` file (run `config env` to edit):
+- Recommendation: Make Hix’s Yazi config your default (it’s plugin-enhanced and adjusts layout based on width). For Nushell users, add this to your `env.nu` file (run `config env` to edit):
   ```
-  $env.YAZI_CONFIG_HOME = "~/.config/yazelix/yazi"
+  $env.YAZI_CONFIG_HOME = "~/.config/hix/yazi"
   ```
 - Added detailed logging for nushell scripts, and added logging instructions regarding zellij/yazi to the readme
 - Code is way more robust, and the features more polished (open from yazi specially so)
@@ -58,20 +54,20 @@ v6 demo
      ```
 2. Clone this repo into your `~/.config` directory:
    ```
-   git clone https://github.com/luccahuguet/yazelix ~/.config/yazelix
+   git clone https://github.com/luccahuguet/hix ~/.config/hix
    ```
 3. Configure your terminal emulator:
    - For WezTerm:
      ```
-     cp ~/.config/yazelix/terminal_configs/wez/.wezterm.lua ~/.wezterm.lua
+     cp ~/.config/hix/terminal_configs/wez/.wezterm.lua ~/.wezterm.lua
      ```
    - For Ghostty:
      ```
-     cp ~/.config/yazelix/terminal_configs/ghostty/config ~/.config/ghostty/config
+     cp ~/.config/hix/terminal_configs/ghostty/config ~/.config/ghostty/config
      ```
    - For other emulators, configure it to run this command on startup (view [ghostty's config](<./terminal_configs/ghostty/config>) for a detailed explanation and alternatives):
      ```
-     "nu -c 'zellij --config-dir ~/.config/yazelix/zellij attach --create yazelix_ghostty options --default-layout yazelix'"
+     "nu -c 'zellij --config-dir ~/.config/hix/zellij attach --create hix_ghostty options --default-layout hix'"
      ```
 
 **Notes**:
@@ -82,7 +78,7 @@ That’s it! Open issues or PRs if you’d like 😉
 
 ## Why Use This Project?
 - Easy to configure and personalize
-- I daily-drive Yazelix and will always try to improve it and maintain it
+- I daily-drive Hix and will always try to improve it and maintain it
 - Zero-conflict keybindings (no need to lock Zellij) and a powerful yazi sidebar
 - Cool Yazi plugins included out of the box
 - Features like `reaveal in yazi` (from helix) and opening files from yazi in a hx buffer
@@ -90,7 +86,7 @@ That’s it! Open issues or PRs if you’d like 😉
 ## Troubleshooting
 - If it’s not working properly, you can:
   - Upgrade Yazi and Zellij to the latest versions for bug fixes and compatibility
-  - Check Yazelix logs in `~/.config/yazelix/logs/` (`open_helix.log`, `reveal_in_yazi.log`) for script-specific errors
+  - Check Hix logs in `~/.config/hix/logs/` (`open_helix.log`, `reveal_in_yazi.log`) for script-specific errors
   - View Yazi logs in `~/.local/state/yazi/yazi.log` by running `YAZI_LOG=debug yazi` (or `info`, `warn`, `error` for progressively less verbosity) to enable logging, with `error` being the least verbose
   - View Zellij logs by opening `~/.cache/zellij/zellij-log-<session>.log` or `/tmp/zellij-<uid>/zellij-log/zellij.log` (path varies by system) for session-specific issues
 - Check the version compatibility table [here](<README#Table of Versions>)
@@ -116,12 +112,12 @@ If you find a conflict, please open an issue
   - Read the [Nushell Book](https://www.nushell.sh/book/)
   - Use `help commands | find tables` to search, for example, commands that are related to tables
 
-## Yazelix Custom Keybindings
+## Hix Custom Keybindings
 - **Zellij**: `Alt f` toggles pane fullscreen
 - **Helix**: `Alt y` reveals the file from the Helix buffer in Yazi, add this to your Helix config:
   ```toml
   [keys.normal]
-  A-y = ":sh nu ~/.config/yazelix/nushell/reveal_in_yazi.nu \"%{buffer_name}\""
+  A-y = ":sh nu ~/.config/hix/nushell/reveal_in_yazi.nu \"%{buffer_name}\""
   ```
 
 ## Keybinding Tips
@@ -150,7 +146,7 @@ Start by learning Zellij on its own, then optionally Yazi, and re-read this READ
 - To Yazi’s author for contributing Lua code to make the sidebar status bar look awesome
 - To [Joseph Schmitt](https://github.com/josephschmitt) for his excellent [auto-layout plugin](https://github.com/josephschmitt/auto-layout.yazi)
 
-## Contributing to Yazelix
+## Contributing to Hix
 See [contributing](./contributing.md)
 
 ## Table of Versions

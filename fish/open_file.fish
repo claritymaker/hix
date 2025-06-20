@@ -1,15 +1,15 @@
 #!/usr/bin/env fish
-# ~/.config/yazelix/fish/open_file.fish
+# ~/.config/hix/fish/open_file.fish
 
 # Open a file in Helix, integrating with Yazi and Zellij
-source ~/.config/yazelix/fish/utils.fish  # Import utility functions
-source ~/.config/yazelix/fish/zellij_utils.fish  # Import Zellij helpers
+source ~/.config/hix/fish/utils.fish # Import utility functions
+source ~/.config/hix/fish/zellij_utils.fish # Import Zellij helpers
 
 function main
     set file_path $argv[1]
-    
+
     echo "DEBUG: file_path received: $file_path, type: "(test -d $file_path && echo "dir" || echo "file")
-    
+
     if not test -e $file_path
         echo "Error: File path $file_path does not exist"
         return 1
