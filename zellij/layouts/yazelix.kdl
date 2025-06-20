@@ -9,14 +9,14 @@ layout {
         }
     }
 
-    default_tab_template {
+    tab_template name="hix" {
         pane size=1 borderless=true {
            plugin location="zellij:tab-bar"
         }
         pane split_direction="vertical" {
             pane name="sidebar" {
-                command "env"
-                args "YAZI_CONFIG_HOME=~/.config/yazelix/yazi" "yazi"
+                command "fish"
+                args "-c" "YAZI_CONFIG_HOME=~/.config/yazelix/yazi yazi"
             	size "100%"
             }
         }
@@ -24,6 +24,8 @@ layout {
            plugin location="zellij:status-bar"
         }
     }
+
+    hix
 }
 
 // IMPORTANT REFERENCE
