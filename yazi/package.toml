@@ -8,5 +8,7 @@ use = "josephschmitt/auto-layout"
 rev = "626a601"
 hash = "747a700c90fffc5b187a6094fd0661b0"
 
-[flavor]
-deps = []
+[[flavor.deps]]
+use = "kmlupreti/ayu-dark"
+rev = "5f600aa"
+hash = "a05f94b9a20b64d814c7631074d65c4a"
